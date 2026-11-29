@@ -1,1 +1,108 @@
+<!DOCTYPE html><html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NASR AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#080d1b;
+color:white;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+.container{
+width:92%;
+max-width:650px;
+background:#111b30;
+padding:28px;
+border-radius:22px;
+box-shadow:0 0 35px #087cff30;
+}
+h1{
+text-align:center;
+color:#39baff;
+font-size:38px;
+}
+.subtitle{text-align:center;color:#aabbd2}
+.chat{
+height:300px;
+overflow-y:auto;
+background:#091323;
+border-radius:14px;
+padding:15px;
+margin:20px 0;
+}
+.message{
+padding:12px;
+margin:10px 0;
+border-radius:12px;
+background:#1b3150;
+overflow-wrap:anywhere;
+}
+.user{background:#075a85;text-align:right}
+.input-area{display:flex;gap:8px}
+input{
+flex:1;
+min-width:0;
+padding:14px;
+border-radius:10px;
+border:none;
+outline:none;
+}
+button{
+background:#079bdb;
+color:white;
+border:0;
+border-radius:10px;
+padding:13px 18px;
+font-weight:bold;
+cursor:pointer;
+}
+button:hover{background:#0877b5}
+.footer{text-align:center;color:#8194ae;font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🤖 NASR AI</h1>
+<p class="subtitle">Ояндаи технология аз ин ҷо оғоз мешавад</p><div class="chat" id="chat">
+<div class="message">
+Салом! Ман NASR AI ҳастам. 👋
+Саволи худро навис!
+</div>
+</div><div class="input-area">
+<input id="question" placeholder="Саволи худро нависед...">
+<button onclick="sendMessage()">Фиристодан</button>
+</div><p class="footer">© 2026 NASR AI — Future Technology</p>
+</div><script>
+function sendMessage(){
+const input=document.getElementById("question");
+const chat=document.getElementById("chat");
+const text=input.value.trim();
 
+if(!text)return;
+
+const user=document.createElement("div");
+user.className="message user";
+user.textContent=text;
+chat.appendChild(user);
+
+const answer=document.createElement("div");
+answer.className="message";
+answer.textContent="Саволи шумо қабул шуд! Барои ҷавоби воқеии зеҳни сунъӣ бояд API-и AI пайваст карда шавад.";
+chat.appendChild(answer);
+
+input.value="";
+chat.scrollTop=chat.scrollHeight;
+}
+
+document.getElementById("question").addEventListener("keydown",function(e){
+if(e.key==="Enter")sendMessage();
+});
+</script></body>
+</html>
